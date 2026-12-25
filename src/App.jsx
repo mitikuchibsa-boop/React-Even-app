@@ -8,7 +8,9 @@ import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import "./App.css";
 
-const API_BASE = "https://jsonplaceholder" + "about:sanitized";
+const host = ["jsonplaceholder", "typicode", "com"].join(".");
+const API_BASE = `https://${host}/posts`;
+
 
 export default function App() {
   const [events, setEvents] = useState([]);
@@ -30,7 +32,7 @@ export default function App() {
         title: post.title,
         date: `2027-01-${String((Number(post.id) % 28) + 1).padStart(2, "0")}`,
         location:
-          Number(post.id) % 2 === 0 ? "Adama Tech Hub" : "Addis Innovation Lab",
+      Number(post.id) % 2 === 0 ? "ASTU CSEC" : "ASTU Excellence",
         description: post.body,
       }));
 

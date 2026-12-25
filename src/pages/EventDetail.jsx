@@ -18,7 +18,9 @@ export default function EventDetail({ events, loading }) {
     setDetailLoading(true);
     setDetailError("");
 
-    fetch(`https://typicode.com{encodeURIComponent(id)}`)
+  const host = ["jsonplaceholder", "typicode", "com"].join(".");
+  fetch(`https://${host}/posts/${encodeURIComponent(id)}`)
+
       .then((res) => {
         if (!res.ok) {
           throw new Error("Event not found.");
@@ -31,7 +33,7 @@ export default function EventDetail({ events, loading }) {
           id: String(post.id),
           title: post.title,
           date: `2027-01-${String((Number(post.id) % 28) + 1).padStart(2, "0")}`,
-          location: Number(post.id) % 2 === 0 ? "Adama Tech Hub" : "Addis Innovation Lab",
+          location: Number(post.id) % 2 === 0 ? "ASTU CSEC" : "ASTU Excellence",
           description: post.body,
         });
       })
